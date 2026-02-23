@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบการพยาบาลผู้สูงอายุ ชุดที่ 10 (20 ข้อ)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f0fdfa; /* Teal background tint */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        @media (min-width: 500px) {
+            .slide-container {
+                height: 95vh;
+                border-radius: 24px;
+                border: 1px solid #99f6e4; /* Teal border */
+            }
+        }
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .choice-btn:active {
+            transform: scale(0.98);
+        }
+        .correct {
+            background-color: #f0fdf4 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+        }
+        .wrong {
+            background-color: #fef2f2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+        }
+        .correct-mark {
+            background-color: #16a34a !important;
+            border-color: #16a34a !important;
+            color: white !important;
+        }
+        .wrong-mark {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: white !important;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f0fdfa;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #5eead4;
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #14b8a6;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Header -->
+        <div id="quiz-header" class="hidden bg-teal-600 px-6 py-4 shadow-md z-20 shrink-0 text-white">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-xl font-bold text-white">การพยาบาลผู้สูงอายุ</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="text-xs text-teal-100 opacity-90">ชุดที่ 10 (20 ข้อ)</span>
+                        <span class="bg-teal-500 text-[10px] px-2 py-0.5 rounded-full border border-teal-400 flex items-center gap-1 text-white">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="timer-display">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-teal-700/50 px-3 py-1 rounded-full text-sm font-bold backdrop-blur-sm border border-teal-500/30 text-white">
+                    <span id="current-q">1</span> / <span id="total-q">20</span>
+                </div>
+            </div>
+            <div class="w-full bg-teal-800/30 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-teal-200 h-full transition-all duration-300" style="width: 1%"></div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 bg-slate-50" id="content-area">
+            
+            <!-- Start Screen -->
+            <div id="start-screen" class="relative h-full flex flex-col items-center justify-center text-center p-6 fade-in">
+                <div class="w-24 h-24 bg-teal-100 rounded-3xl flex items-center justify-center mb-6 shadow-sm border border-teal-200">
+                    <svg class="w-12 h-12 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xs font-bold text-teal-600 uppercase tracking-[0.2em] mb-2">เตรียมสอบ</h2>
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-4 tracking-tight">การพยาบาล<br><span class="text-teal-600 text-2xl font-bold">ผู้สูงอายุ ชุด 10</span></h1>
+                <p class="text-slate-500 mb-10 leading-relaxed font-light">จำนวน 20 ข้อ<br>พร้อมเฉลยละเอียดและจับเวลา</p>
+                
+                <button onclick="startQuiz()" class="w-full max-w-[280px] py-4 bg-teal-600 text-white font-bold rounded-2xl hover:bg-teal-700 transition-all shadow-xl shadow-teal-100 flex items-center justify-center gap-3 group">
+                    เริ่มทำข้อสอบ
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </button>
+
+                <!-- Footer Text -->
+                 <div class="absolute bottom-6 left-0 w-full text-center">
+                    <span class="text-[11px] text-slate-400 font-light">เเบบทดสอบนี้เป็นลิขสิทธิ์ของร้านดอกไม้(เเนวข้อสอบสภาพยาบาล)</span>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="hidden fade-in py-8">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-teal-100 rounded-full mb-4">
+                        <svg class="w-10 h-10 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800">ทำข้อสอบเรียบร้อย!</h2>
+                    <p class="text-slate-500 font-light">สรุปผลคะแนนของคุณ</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-teal-600" id="result-score">0 / 20</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">คะแนนที่ได้</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-slate-600" id="result-time">00:00</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">เวลาที่ใช้</span>
+                    </div>
+                </div>
+
+                <div class="bg-teal-50 border border-teal-100 rounded-2xl p-6 mb-8 text-center">
+                    <span class="block text-sm text-teal-800 font-medium mb-1">ร้อยละของคุณ</span>
+                    <span class="text-4xl font-black text-teal-700" id="result-percent">0%</span>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="viewReview()" class="w-full py-4 bg-white border border-teal-600 text-teal-600 font-bold rounded-xl hover:bg-teal-50 transition-colors shadow-sm">ตรวจสอบคำตอบ</button>
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-teal-600 text-white font-bold rounded-xl hover:bg-teal-700 transition-all shadow-md shadow-teal-200 font-bold">กลับหน้าแรก</button>
+                </div>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="question-view" class="hidden">
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 mb-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-teal-500"></div>
+                    <span class="text-teal-600 font-bold text-sm block mb-2 uppercase tracking-wide">คำถาม</span>
+                    <p id="question-text" class="text-lg text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-3 mb-6" id="choices-container"></div>
+
+                <div id="explanation-box" class="hidden fade-in bg-slate-100 border border-slate-200 rounded-xl p-5 mb-6 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3 border-b border-slate-200 pb-2">
+                        <div class="bg-slate-200 p-1.5 rounded-lg">
+                            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <span class="font-bold text-slate-700 text-base">เฉลยและเหตุผล</span>
+                    </div>
+                    <div id="explanation-content" class="text-slate-600 text-sm leading-relaxed space-y-2 font-light"></div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-3 rounded-lg border border-slate-300 bg-white text-slate-600 font-medium hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        ก่อนหน้า
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-4 py-3 rounded-lg bg-teal-600 text-white font-medium hover:bg-teal-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-teal-200 font-bold">
+                        <span id="next-text">ถัดไป</span>
+                        <svg id="next-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                 <div class="mb-8">
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm text-slate-600 bg-white shadow-sm outline-none">
+                        <option value="">-- ไปยังข้อที่ --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                text: "ผู้สูงอายุภายหลังเกษียณอายุราชการ มีโรคประจำตัวคือเบาหวาน เข้าร่วมชมรมทำไม้กวาดของหมู่บ้าน ได้รับเงินตอบแทนจากการทำไม้กวาดทุกเดือน ผู้สูงอายุรายนี้เป็นผู้สูงอายุประเภทใด",
+                choices: [
+                    { id: 1, text: "Active aging" },
+                    { id: 2, text: "Healthy aging" },
+                    { id: 3, text: "Successful aging" },
+                    { id: 4, text: "Productive aging" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> Productive aging<br><br><strong>เหตุผล:</strong> เพราะ Productive aging หมายถึง ความสามารถในการพึ่งตนเองเท่าที่สามารถทำได้ และการใช้ความสามารถส่วนตัวในทางสร้างสรรค์ เน้นแนวทางด้านเศรษฐศาสตร์และเชิงสังคม โดยมีองค์ประกอบด้วย 3 ปัจจัยหลัก คือ 1) มีความสามารถในการพึ่งตนเอง ดูแลตนเองได้ 2) สามารถทำกิจกรรมที่เป็นประโยชน์ต่อตนเองและชุมชน 3) ความสามารถในการเป็นพลังให้กับสังคมผ่านการทำกิจกรรมที่ส่งผลรวมต่อเศรษฐกิจ ซึ่งโจทย์อธิบายคำตอบข้อที่ 4 เหมาะสมที่สุด"
+            },
+            {
+                id: 2,
+                text: "ข้อใดเป็นผลกระทบจากการเปลี่ยนแปลงโครงสร้างประชากรผู้สูงอายุของประเทศไทยมากที่สุด",
+                choices: [
+                    { id: 1, text: "รัฐจัดสรรงบประมาณด้านสวัสดิการมากขึ้น" },
+                    { id: 2, text: "รัฐจัดบริการสถานรับดูแลผู้สูงอายุเพิ่มมากขึ้น" },
+                    { id: 3, text: "รัฐเพิ่มหน่วยงานเฉพาะทางด้านผู้สูงอายุมากขึ้น" },
+                    { id: 4, text: "รัฐมีผู้เชี่ยวชาญด้านการดูแล และการพยาบาลผู้สูงอายุเพิ่ม" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> รัฐจัดสรรงบประมาณด้านสวัสดิการมากขึ้น<br><br><strong>เหตุผล:</strong> ความเจริญก้าวหน้าทางการแพทย์และสาธารณสุขทำให้ประชากรมีอายุขัยยืนยาวขึ้น ทำให้การเปลี่ยนแปลงโครงสร้างประชากรมีผู้สูงอายุมากขึ้น ร่วมกับอัตราเกิดของเด็กลดลงและอัตราตายอยู่ในระดับต่ำ เป็นข้อบ่งชี้ว่าประเทศไทยก้าวสู่สังคมผู้สูงอายุ จึงมีภาระพึ่งพิงเพิ่มขึ้น ดังนั้นรัฐจึงต้องจัดสรรงบประมาณเพื่อสวัสดิการของผู้สูงอายุเพื่อเตรียมการดูแลสุขภาพที่เหมาะสม ป้องกันภาวะเจ็บป่วยเรื้อรัง"
+            },
+            {
+                id: 3,
+                text: "ผู้สูงอายุ หลอดเลือดสมอง หลังออกจากโรงพยาบาล พบว่า สามารถเดินเองได้บ้าง แต่กลัวว่าตนเองจะหกล้ม บทบาทของพยาบาลในการดูแลผู้สูงอายุข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ดูแลช่วยเหลือการทำกิจกรรมอย่างใกล้ชิด" },
+                    { id: 2, text: "ส่งเสริมให้ผู้สูงอายุทำกิจกรรมด้วยตนเอง" },
+                    { id: 3, text: "ปลอบโยนให้ผู้สูงอายุคลายความวิตกกังวล" },
+                    { id: 4, text: "แนะนำให้ญาติคอยดูแลช่วยเหลือในการทำกิจกรรม" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> ส่งเสริมให้ผู้สูงอายุทำกิจกรรมด้วยตนเอง<br><br><strong>เหตุผล:</strong> ผู้สูงอายุรายนี้พยาบาลควรสนับสนุนและส่งเสริมให้กำลังใจในการทำกิจกรรมอย่างต่อเนื่อง และเสริมแรงให้ผู้สูงอายุรู้สึกว่าตนเองมีความสามารถปฏิบัติได้จะทำให้ความกังวลใจลดลง และทำกิจกรรมด้วยตนเองอย่างเหมาะสมเพราะเป็นความสำคัญในการพยาบาลในระยะฟื้นฟูในผู้ป่วยที่มีปัญหาหลอดเลือดสมอง เพื่อคงไว้ซึ่งความสามารถในการปฏิบัติกิจวัตรประจำวัน สร้างคุณค่า และส่งเสริมคุณภาพชีวิตในผู้ป่วย ลดภาวะพึ่งพิง"
+            },
+            {
+                id: 4,
+                text: "ผู้สูงอายุรายใดมีสิทธิได้รับสวัสดิการตามกฎหมายที่ถูกต้อง",
+                choices: [
+                    { id: 1, text: "นาย ก อายุ 70 ปี ได้รับเบี้ยยังชีพ 600 บาท" },
+                    { id: 2, text: "นาง ข มีบุตร 3 คน สามารถลดหย่อนภาษีได้ 30,000 บาทต่อคน" },
+                    { id: 3, text: "นาย ค อายุ 65 ปี เข้ารับการตรวจโรคที่โรงพยาบาลประจำจังหวัดได้ทันที" },
+                    { id: 4, text: "นาง ง ถูกทอดทิ้งและเสียชีวิตอยู่บ้าน ได้รับค่าทำศพตามประเพณี 2,000 บาท" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> นาง ง ถูกทอดทิ้งและเสียชีวิตอยู่บ้าน ได้รับค่าทำศพตามประเพณี 2,000 บาท<br><br><strong>เหตุผล:</strong> เพราะพระราชบัญญัติผู้สูงอายุ พ.ศ. 2546 ได้กำหนดสิทธิของผู้สูงอายุที่พึงได้รับจากการจัดบริการของภาครัฐ คือ<br>1. การบริการทางการแพทย์และการสาธารณสุข เช่น ช่องทางเฉพาะสำหรับผู้สูงอายุในแผนกผู้ป่วยนอก โรงพยาบาลสังกัดกระทรวงสาธารณสุข เพื่อความสะดวกและรวดเร็วในการใช้บริการ<br>2. การศึกษา เช่น บริการการศึกษาต่อเนื่อง ศูนย์การเรียนรู้ในชุมชน มีหลักสูตรเกี่ยวกับผู้สูงอายุใน การศึกษาขั้นพื้นฐานถึงอุดมศึกษา<br>3. การประกอบอาชีพและการฝึกอาชีพ เป็นบริการจัดหางาน ให้คำปรึกษาเกี่ยวกับตลาดแรงงานจัด อบรมหรือฝึกอาชีพ<br>4. การจัดหาตลาดรองรับสินค้า ให้ความรู้เรื่องการตลาด<br>5. การลดหย่อนค่าโดยสารและการอำนวยความสะดวกในการเดินทาง เช่น รถโดยสารประจำทาง รถไฟ (เฉพาะเดือนมิถุนายน ถึง เดือนกันยายน) และรถไฟฟ้าใต้ดิน ลดหย่อนค่าโดยสารครึ่งราคา รถไฟฟ้า BTS จัดลิฟต์บริการตามสถานีหลักๆ<br>6. การช่วยเหลือผู้สูงอายุที่ได้รับอันตรายจากการถูกทารุณกรรมหรือถูกทอดทิ้ง โดยช่วยเหลือตามสภาพ ปัญหาและช่วยเหลือเบื้องต้น 500 บาท<br>7. เบี้ยยังชีพผู้สูงอายุทุกคนที่มีอายุ 60 ปีบริบูรณ์และขึ้นทะเบียนตามกำหนด (ยกเว้นข้าราชการ บำนาญ) ได้รับเงินช่วยเหลือเดือนละ 600 บาท และเพิ่มขึ้นเดือนละ 100 บาท ตามอายุที่เพิ่มขึ้นทุก 10 ปี ตลอดชีวิต<br>8. การช่วยเหลือเงินสงเคราะห์จัดการศพ รายละ 2,000 บาท<br>9. การลดหย่อนภาษีเงินได้บุคคลธรรมดา สำหรับผู้ที่ดูแลบิดามารดา หักลดหย่อนได้ 30,000 บาท ต่อผู้สูงอายุ 1 คน"
+            },
+            {
+                id: 5,
+                text: "ผู้สูงอายุรายหนึ่งมีปัญหาสายตาพร่ามัว เคยหกล้มจากการสะดุดสิ่งของในบ้าน ปัจจุบันอาศัยอยู่บ้านกับบุตร แต่ต้องอยู่ตามลำพังในตอนกลางวันเนื่องจากบุตรต้องไปทำงาน ผู้สูงอายุรายนี้ควรได้รับบริการสุขภาพอย่างไร",
+                choices: [
+                    { id: 1, text: "บริการเยี่ยมบ้าน (Home visit)" },
+                    { id: 2, text: "สถานดูแลผู้สูงอายุ (Nursing Home)" },
+                    { id: 3, text: "ศูนย์ดูแลผู้สูงอายุกลางวัน (Day care)" },
+                    { id: 4, text: "บริการสุขภาพที่บ้าน (Home Health Care)" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> ศูนย์ดูแลผู้สูงอายุกลางวัน (Day care)<br><br><strong>เหตุผล:</strong> ศูนย์ดูแลผู้สูงอายุกลางวัน (Day care) เป็นสถานที่ดูแลผู้สูงอายุที่ไม่มีการพักค้างคืน และเหมาะสำหรับผู้ที่ไม่สามารถดูแลผู้สูงอายุในช่วงเวลากลางวันได้ โดยผู้ดูแลจะนำผู้สูงอายุมาฝากไว้ที่สถานดูแลในช่วงเวลาทำงานและมารับกลับหลังจากเลิกงาน ศูนย์ดูแลผู้สูงอายุกลางวัน สามารถ แบ่งตามระยะเวลาที่ผู้สูงอายุเข้ารับบริการ แบ่งเป็น 2 ประเภทคือ<br>1. การบริการแบบไปเช้า-เย็นกลับ (Day Care)<br>2. การบริการแบบสถานบริการดูแลระยะยาว (Long Stay)"
+            },
+            {
+                id: 6,
+                text: "ผู้สูงอายุโรคมะเร็งกำลังได้รับยาเคมีบำบัดวันที่ 2 บอกพยาบาลว่า \"ยายอยากกลับบ้านไปร่วมงานวันเกิดหลานที่บ้าน ขอให้ยายกลับบ้านไปร่วมงานหลานหน่อยนะ” พยาบาลจะดูแลผู้สูงอายุตามหลักจริยธรรมอย่างไร",
+                choices: [
+                    { id: 1, text: "\"คุณยายคุยโทรศัพท์กับหลานแทนการกลับไปบ้านได้ไหมคะ\"" },
+                    { id: 2, text: "\"ตอนนี้คุณยายกลับบ้านยังไม่ได้นะคะ ต้องรอให้ยาเคมีบำบัดครบก่อน\"" },
+                    { id: 3, text: "\"เดี๋ยวจะคุยกับแพทย์เพื่อให้คุณยายได้กลับบ้านไปงานวันเกิดของหลานนะคะ”" },
+                    { id: 4, text: "\"ตอนนี้คุณยายต้องได้รับยาเคมีบำบัดต่ออีก 2 วัน คุณยายจะให้พยาบาลช่วยอย่างอื่นไหมคะ\"" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> \"ตอนนี้คุณยายต้องได้รับยาเคมีบำบัดต่ออีก 2 วัน คุณยายจะให้พยาบาลช่วยอย่างอื่นไหมคะ\"<br><br><strong>เหตุผล:</strong> ผู้สูงอายุรายนี้อยู่ในระหว่างการให้ยาเคมีบำบัดจำเป็นต้องได้รับการดูแลอย่างใกล้ชิดจากพยาบาล รวมทั้งภาวะสุขภาพที่อาจจะเกิดภาวะแทรกซ้อนได้ แต่ผู้สูงอายุอยากกลับไปร่วมงานวันเกิดหลานที่บ้าน ดังนั้นพยาบาลจึงต้องให้ข้อมูลผู้สูงอายุก่อนการตัดสินใจว่าถ้าไม่สามารถไปร่วมงานได้ ผู้สูงอายุจะทำอย่างไร รวมทั้งบอกถึงความจำเป็นที่ผู้สูงอายุต้องพักรักษาตัวอยู่ที่โรงพยาบาล และต้องสอบถามผู้สูงอายุว่าต้องการให้พยาบาลช่วยเหลืออย่างไรบ้าง เพื่อให้ผู้สูงอายุได้บอกถึงความต้องการช่วยเหลือด้วยวิธีอื่นร่วมด้วย"
+            },
+            {
+                id: 7,
+                text: "การปฏิบัติใดแสดงถึงการมีเจตคติที่ดีต่อการดูแลผู้สูงอายุ",
+                choices: [
+                    { id: 1, text: "ส่งเสริมให้ผู้สูงอายุเข้าวัดฟังธรรม" },
+                    { id: 2, text: "ดูแลผู้สูงอายุติดเตียงด้วยความเต็มใจ" },
+                    { id: 3, text: "สนับสนุนให้ผู้สูงอายุกลุ่มรำไม้พองเป็นแกนนำการทำกิจกรรม" },
+                    { id: 4, text: "ส่งเสริมให้ผู้สูงอายุออกกำลังกายและทำกิจวัตรประจำวันด้วยตนเอง" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> ดูแลผู้สูงอายุติดเตียงด้วยความเต็มใจ<br><br><strong>เหตุผล:</strong> การมีเจตคติที่ดีต่อการดูแลผู้สูงอายุเป็นการตระหนักถึงคุณค่าของความสูงอายุ ให้ผู้สูงอายุเกิดความภาคภูมิใจ การดูแลทำความสะอาดร่างกายผู้สูงอายุด้วยความเต็มใจ แสดงถึงความเอื้ออาทร และยอมรับในตัวผู้สูงอายุ ซึ่งการกระทำดังกล่าวเป็นการแสดงเจตคติที่ดี"
+            },
+            {
+                id: 8,
+                text: "ผู้สูงอายุวัย 65 ปี มีอาการเจ็บแน่นหน้าอกข้างซ้าย ร้าวไปที่สะบักทั้งสองข้าง วัดสัญญาณชีพพบชีพจร 110 ครั้ง/นาที ความดันโลหิต 160/100 มม.ปรอท จากข้อมูลดังกล่าวสามารถอธิบายได้ด้วยทฤษฎีใด",
+                choices: [
+                    { id: 1, text: "Free radical theory" },
+                    { id: 2, text: "Cross linkage theory" },
+                    { id: 3, text: "Wear and tear theory" },
+                    { id: 4, text: "Accumulative theory" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> Cross linkage theory<br><br><strong>เหตุผล:</strong> การเชื่อมตามขวาง (Cross-linkage theory) เป็นปฏิกิริยาทางเคมีที่ทำให้ DNA ถูกทำลายและไม่สามารถสร้างทดแทนได้อีกเมื่อเวลาผ่านไปการเชื่อมตามขวางจะมากขึ้น เกิดเป็นตาข่าย (network) มีผลทำให้เกิดการเสื่อมหน้าที่ของเซลล์ การเปลี่ยนแปลงที่เห็นได้ชัดเจน คือ ที่ผิวหนังและผนังหลอดเลือดจะขาดความยืดหยุ่นทำให้เกิดโรคหลอดเลือดแดงใหญ่แข็งตัว (arteriosclerosis) ผิวหนังแห้งและหยาบกร้าน หย่อนยาน ฟันจะหักโยก หลุดได้ง่าย Cross linkage theory กล่าวถึง ความสูงอายุที่เกิดขึ้นเนื่องจากมีการเชื่อมตามขวาง โมเลกุลของโปรตีน ที่พบมากที่สุดคือ อิลาสตินและคอลลาเจน ซึ่งเป็นเนื้อเยื่อเกี่ยวพัน โดยคอลลาเจนมีคุณลักษณะแข็งและละลายได้น้อยลง ขาดความยืดหยุ่น และอิลาสตินจะมีลักษณะหลุดลุ่ย แตก และเปราะง่าย ซึ่งจะเป็นสาเหตุให้ผนังหลอดเลือดขาดความยืดหยุ่นและแข็งตัว ทำให้ผู้สูงอายุมีปัญหาโรคหลอดเลือดแข็งตัวและความดันโลหิตสูงตามมา"
+            },
+            {
+                id: 9,
+                text: "ผู้สูงอายุที่ออกกำลังกายโดยการเดินเร็ววันละประมาณ 30 นาที สัปดาห์ละ 4-5 วัน เข้ากลุ่มชมรมผู้สูงอายุสัปดาห์ละครั้ง ผู้สูงอายุรายนี้มีการปฏิบัติตัวเพื่อชะลอความสูงอายุตามทฤษฎีใด",
+                choices: [
+                    { id: 1, text: "Free radical theory" },
+                    { id: 2, text: "Accumulative theory" },
+                    { id: 3, text: "Cross linkage theory" },
+                    { id: 4, text: "Wear and tear theory" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> Wear and tear theory<br><br><strong>เหตุผล:</strong> ทฤษฎีความเสื่อม (Wear and tear theory) เชื่อว่า เนื้อเยื่อและอวัยวะต่างๆ มีการถูกกำหนดตั้งแต่ต้นถึงพลังงาน ที่ทำให้เนื้อเยื่อทำงานได้จนถึงระดับหนึ่ง เมื่อพลังงานที่มีอยู่หมดไป ก็จะเกิดการเสื่อมสลายของอวัยวะเนื้อเยื่อนั้นๆ กระบวนการเสื่อมจะถูกเร่งมากขึ้น หากเซลล์มีความเครียด มีการบาดเจ็บ หรือการได้รับอุบัติเหตุต่างๆ เช่น นักกีฬาที่ต้องใช้อวัยวะต่างๆ หนักมากเป็นประจำในระยะเวลานานจะทำให้เกิดการเสื่อม การบาดเจ็บต่ออวัยวะนั้นๆ ได้ง่าย ดังนั้นการออกกำลังกายต้องไม่ทำให้เกิดอันตรายต่อเนื้อเยื่อ โดยการออกกำลังกายที่เหมาะสมในการป้องกันความเสื่อมของร่างกาย"
+            },
+            {
+                id: 10,
+                text: "ผู้สูงอายุภายหลังเกษียณอายุปฏิเสธการต่ออายุราชการ ให้เหตุผลว่าต้องการพักผ่อนอยู่กับครอบครัวและอยากให้คนอื่นทำหน้าที่แทนตนเอง จากลักษณะดังกล่าวตรงกับทฤษฎีความสูงอายุใด",
+                choices: [
+                    { id: 1, text: "Activity theory" },
+                    { id: 2, text: "Erickson's Theory" },
+                    { id: 3, text: "Continuity Theory" },
+                    { id: 4, text: "Disengagement Theory" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> Disengagement Theory<br><br><strong>เหตุผล:</strong> ทฤษฎีการถดถอยจากสังคม (Disengagement theory) คือ ผู้สูงอายุจะสามารถยอมรับในบทบาทหน้าที่ของตนที่ลดลง ทำให้ผู้สูงอายุส่วนใหญ่มีลักษณะแยกตัวออกจากสังคมทีละน้อย ทั้งนี้อาจจากสัมพันธภาพของผู้สูงอายุและบุคคลรอบข้างมีน้อยลง ทำให้มีการเปลี่ยนแปลงสภาพ รวมถึงความรับผิดชอบที่ค่อยๆ ลดลง"
+            },
+            {
+                id: 11,
+                text: "คำอธิบายพฤติกรรมของผู้สูงอายุ หลังเกษียณราชการ ที่ชอบ อ่านหนังสือ ปลูกต้นไม้ อยู่บ้านคนเดียว และจะปฏิเสธทุกครั้งเมื่อถูกเพื่อนชวนให้เข้าทำกิจกรรมในชุมชน โดยให้เหตุผลว่า \"อยู่บ้านดีกว่า ชอบอยู่คนเดียวสงบดี\" จากสถานการณ์ สอดคล้องกับทฤษฎีใด",
+                choices: [
+                    { id: 1, text: "Activity theory" },
+                    { id: 2, text: "Continuity Theory" },
+                    { id: 3, text: "Erickson's Theory" },
+                    { id: 4, text: "Disengagement Theory" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2.</strong> Continuity Theory<br><br><strong>เหตุผล:</strong> ผู้สูงอายุรายนี้หลังเกษียณอายุราชการ ชอบอยู่บ้าน อ่านหนังสือ ไม่เข้าร่วมกิจกรรมในชุมชน ซึ่งสอดคล้องกับ Continuity Theory ว่าการดำเนินชีวิตของผู้สูงอายุจะมีความสุข และมีกิจกรรมใดนั้นขึ้นอยู่กับบุคลิกภาพและแบบแผนชีวิตของแต่ละบุคคลที่ผ่านมา ผู้ที่ชอบเข้าร่วมกิจกรรมในชุมชน ก็ต้องการที่จะร่วมกิจกรรมต่อไป ส่วนผู้ที่ชอบความสันโดษไม่ชอบร่วมกิจกรรมในสังคม ก็จะแยกตัวเองออกจากสังคมและทำกิจกรรมที่เป็นความชอบส่วนตัว เมื่ออายุมากขึ้น"
+            },
+            {
+                id: 12,
+                text: "ผู้สูงอายุหญิงหลังเกษียณ ไปตรวจสุขภาพประจำปีพบว่าเป็นโรคเบาหวาน ร่วมกับโรคความดันโลหิตสูง บอกกับพยาบาลที่เยี่ยมบ้านว่า \"รู้สึกไม่รู้จะทำอย่างไรกับโรคที่เป็น เพราะไม่เคยเจ็บป่วยอะไรมาก่อนเลย\" จากคำพูดของผู้สูงอายุ การเปลี่ยนแปลงด้านจิตใจของผู้สูงอายุรายนี้เกิดจากปัจจัยใด",
+                choices: [
+                    { id: 1, text: "อำนาจในตนเอง" },
+                    { id: 2, text: "อัตมโนทัศน์ลดลง" },
+                    { id: 3, text: "ภาพลักษณ์เปลี่ยนแปลง" },
+                    { id: 4, text: "ความเจ็บป่วยด้านร่างกาย" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4.</strong> ความเจ็บป่วยด้านร่างกาย<br><br><strong>เหตุผล:</strong> ในผู้สูงอายุที่มีการเจ็บป่วยด้วยโรคเรื้อรังมักส่งผลต่อความรู้สึกทางด้านจิตใจหากเป็นในทางบวกผู้สูงอายุนั้นจะพยายามหาแนวทางในการดูแลตนเองให้มีสุขภาพที่ดี หากเป็นในทางลบจะส่งผลต่อการดูแลสุขภาพ รู้สึกท้อแท้เบื่อหน่ายกับการดูแลตนเอง พยาบาลต้องหาสาเหตุเกี่ยวกับกลไกของโรคที่เกิดขึ้น เช่น การรับประทานยาถูกต้องหรือไม่"
+            },
+            {
+                id: 13,
+                text: "การเปลี่ยนแปลงของผู้สูงอายุรายใด เป็นการเปลี่ยนแปลงปกติตามวัยของผู้สูงอายุ",
+                choices: [
+                    { id: 1, text: "คุณตาหนึ่ง ปากแห้งต้องจิบน้ำบ่อยๆ" },
+                    { id: 2, text: "คุณตาสอง ซึม สับสนเป็นบางครั้ง และเหนื่อยง่าย" },
+                    { id: 3, text: "คุณตาสาม ได้ยินเสียงหวูดรถไฟดีกว่าแตรรถยนต์" },
+                    { id: 4, text: "คุณตาสี่ ปัสสาวะบ่อยและต้องเบ่งปัสสาวะเป็นเวลานาน" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> คุณตาสาม ได้ยินเสียงหวูดรถไฟดีกว่าแตรรถยนต์<br><br><strong>เหตุผล:</strong> เพราะเป็นการเปลี่ยนแปลงของ cochlea ทำให้ผู้สูงอายุมีความสามารถในการได้ยินเสียงความถี่สูงลดลง และได้ยินเสียงทุ้มชัดเจนกว่า"
+            },
+            {
+                id: 14,
+                text: "ผู้สูงอายุ มีไข้ อุณหภูมิ 38.7 องศาเซลเซียส ควรให้การพยาบาลผู้สูงอายุรายนี้อย่างไร",
+                choices: [
+                    { id: 1, text: "เช็ดตัวลดไข้ กระตุ้นให้ดื่มน้ำ" },
+                    { id: 2, text: "ให้ยาลดไข้ ประเมินอุณหภูมิซ้ำ" },
+                    { id: 3, text: "เช็ดตัวลดไข้ ดูแลสวมใส่เสื้อผ้าเบาสบาย" },
+                    { id: 4, text: "ให้ยาลดไข้ จัดสิ่งแวดล้อมให้อากาศถ่ายเท" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> เช็ดตัวลดไข้ กระตุ้นให้ดื่มน้ำ<br><br><strong>เหตุผล:</strong> ในผู้สูงอายุต่อมเหงื่อลดลง ทำให้ระบายความร้อนโดยวิธีการระเหยไม่ดี ดังนั้นการลดไข้ในผู้สูงอายุรายนี้ เพื่อระบายความร้อน จำเป็นต้องให้การพยาบาลโดยเช็ดตัวลดไข้ กระตุ้นให้ดื่มน้ำ เพื่อให้น้ำเป็นตัวพาความร้อนออกจากร่างกาย"
+            },
+            {
+                id: 15,
+                text: "ผู้สูงอายุ มักบ่นว่า \"ตอนนี้ทำอะไรก็ไม่คล่องแคล่วเหมือนเมื่อก่อน ไม่เหมือนคนหนุ่มคนสาว” แสดงว่าผู้สูงอายุมีการเปลี่ยนแปลงทางจิตใจ จากสาเหตุของความสูญเสียด้านใด",
+                choices: [
+                    { id: 1, text: "ภาพลักษณ์" },
+                    { id: 2, text: "พลังอำนาจ" },
+                    { id: 3, text: "อัตมโนทัศน์" },
+                    { id: 4, text: "บทบาททางสังคม" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> อัตมโนทัศน์<br><br><strong>เหตุผล:</strong> การเปลี่ยนแปลงภายในร่างกาย ในระบบต่างๆ ทำให้เกิดโรคทางกายได้ เช่น โรคหัวใจ โรคข้อความจำเสื่อม สูญเสียการได้ยิน ตามองไม่เห็น เป็นต้น ปัจจัยที่กล่าวมานี้ทำให้ผู้สูงอายุมีการเปลี่ยนแปลงจิตใจ ทำให้วิตกกังวล การขาดความมั่นใจและความปลอดภัยต่างๆ มีการมองตนในด้านลบ ผู้สูงอายุมักจะชดเชยด้วยการสะสมข้าวของ การย้ำทำ การชอบบ่น อารมณ์ไม่คงที่ โกรธง่าย แต่บางรายใจดี ทั้งนี้อยู่กับสภาพแวดล้อมสังคมและประสบการณ์ที่ผ่านมา การเปลี่ยนแปลงต่างๆ ดังกล่าวเป็นการเปลี่ยนแปลงที่เกิดกับผู้สูงอายุปกติ ซึ่งผู้สูงอายุจะสามารถจัดการปรับตัวต่อสิ่งที่เกิดขึ้นได้ และเป็นผู้สูงอายุที่มีสุขภาพจิตดี แต่ถ้าไม่สามารถปรับตัวได้ ก็จะเกิดปัญหาสุขภาพจิตตามมา"
+            },
+            {
+                id: 16,
+                text: "การประเมินความสามารถในการปฏิบัติกิจวัตรประจำวัน ผู้สูงอายุซึ่งพักที่บ้านด้วยดัชนีบาร์เธลเอดีแอล (Barthel ADL index) พบว่าได้ 7 คะแนน ท่านจะให้คำแนะนำผู้ดูแลอย่างไร",
+                choices: [
+                    { id: 1, text: "ให้ผู้สูงอายุเดินออกกำลังกายทุกวัน" },
+                    { id: 2, text: "พาผู้สูงอายุไปทำกายภาพบำบัดที่โรงพยาบาล" },
+                    { id: 3, text: "ดูแลผู้สูงอายุในการทำกิจวัตรประจำวันอย่างใกล้ชิด" },
+                    { id: 4, text: "ส่งเสริมผู้สูงอายุให้ปฏิบัติกิจวัตรประจำวันได้ด้วยตนเอง" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> ดูแลผู้สูงอายุในการทำกิจวัตรประจำวันอย่างใกล้ชิด<br><br><strong>เหตุผล:</strong> คะแนนรวม ADL (เต็ม) 20 คะแนน<br>0-4 คะแนน ภาวะพึ่งพาโดยสมบูรณ์ : very low initial score, total dependence<br>5-8 คะแนน ภาวะพึ่งพารุนแรง : low initial score, severe dependence<br>9-11 คะแนน ภาวะพึ่งพาปานกลาง : intermediate initial score, moderately severs dependence<br>12-20 คะแนน ไม่เป็นการพึ่งพา : Intermediate high, mildly severs dependence, consideration of discharging home<br>จากสถานการณ์จัดเป็นผู้สูงอายุในกลุ่ม 2 จำเป็นต้องช่วยเหลือผู้สูงอายุในการทำกิจวัตรประจำวันอย่างใกล้ชิด"
+            },
+            {
+                id: 17,
+                text: "ผู้สูงอายุขาอ่อนแรงทั้งสองข้าง ต้องมีผู้ช่วยพยุงให้ลุกจากที่นอน ขึ้นลงบันไดไม่ได้ เดินไปมาภายในบ้านต้องมีผู้ช่วย ล้างหน้า แปรงฟัน อาบน้ำได้ ต้องมีผู้ช่วย ต้องช่วยเหลือเมื่อเข้าห้องน้ำ กลั้นอุจจาระปัสสาวะไม่ได้ สวมเสื้อได้ สวมกางเกงต้องมีผู้ช่วย ตักอาหารรับประทานได้เอง หากประเมินความสามารถในการทำกิจวัตรประจำวัน (ADL) แล้วควรวางแผนให้การดูแลอย่างไร",
+                choices: [
+                    { id: 1, text: "มีภาวะพึ่งพามาก ควรจัดหาผู้ดูแลให้การช่วยเหลืออย่างใกล้ชิด" },
+                    { id: 2, text: "มีภาวะพึ่งพาทั้งหมด ต้องจัดผู้ดูแลทำกิจวัตรประจำวันให้ทั้งหมด" },
+                    { id: 3, text: "มีภาวะพึ่งพาเล็กน้อย ควรส่งเสริมให้ทำกิจวัตรประจำวันด้วยตนเอง" },
+                    { id: 4, text: "มีภาวะพึ่งพาปานกลาง ควรส่งเสริมให้ทำกิจวัตรประจำวันด้วยตนเองอย่างสม่ำเสมอ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> มีภาวะพึ่งพามากควรจัดหาผู้ดูแลให้การช่วยเหลืออย่างใกล้ชิด<br><br><strong>เหตุผล:</strong> ผู้สูงอายุขาอ่อนแรงทั้งสองข้าง ต้องมีผู้ช่วยพยุงให้ลุกจากที่นอน (1) ขึ้นลงบันไดไม่ได้ (0) เดินไปมาภายในบ้านต้องมีผู้ช่วย (2) ล้างหน้า แปรงฟัน (0) อาบน้ำได้ ต้องมีผู้ช่วย (1) ต้องช่วยเหลือเมื่อเข้าห้องน้ำ (1) กลั้นอุจจาระ (0) /ปัสสาวะไม่ได้ (0) สวมเสื้อได้ สวมกางเกงต้องมีผู้ช่วย (1) ตักอาหารรับประทานได้เอง (2) รวมคะแนนความสามารถในการทำกิจวัตรประจำวันของผู้สูงอายุรายนี้เท่ากับ 8 คะแนน ซึ่งแปลผลดังนี้<br>คะแนนรวม ADL (เต็ม) 20 คะแนน<br>0-4 คะแนน ภาวะพึ่งพาโดยสมบูรณ์ : very low initial score, total dependence<br>5-8 คะแนน ภาวะพึ่งพารุนแรง: low initial score, severe dependence<br>9-11 คะแนน ภาวะพึ่งพาปานกลาง : intermediate initial score, moderately severs dependence<br>12-20 คะแนน ไม่เป็นการพึ่งพา : intermediate high, mildly severs dependence, consideration of discharging home"
+            },
+            {
+                id: 18,
+                text: "ผู้สูงอายุชาย อายุ 76 ปี อยู่บ้านลำพัง ป่วยด้วยความดันโลหิตสูง มีปัญหารับประทานยาลดความดันโลหิตเกินขนาดเนื่องจากคิดว่ายังไม่ได้รับประทาน ญาติพาพบแพทย์ในวันนี้ การคัดกรองใดจำเป็นต้องใช้ในผู้ป่วยรายนี้",
+                choices: [
+                    { id: 1, text: "ADL" },
+                    { id: 2, text: "IADL" },
+                    { id: 3, text: "MMSE" },
+                    { id: 4, text: "TGDS" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> MMSE<br><br><strong>เหตุผล:</strong> ผู้ป่วยรายนี้มีปัญหาความจำระยะสั้น อาจเป็นอาการแสดงของโรคสมองเสื่อมระยะเริ่มต้น จึงจำเป็นต้องใช้แบบประเมิน MMSE มาใช้ในการประเมินภาวะสมองเสื่อม โรคสมองเสื่อม คือ ภาวะที่ประสิทธิภาพการทำงานของสมองเสื่อมลงอย่างต่อเนื่องเป็นระยะๆ โดยเฉพาะด้านความจำเป็นหลักร่วมกับสูญเสียความสามารถด้านอื่นๆ ของสมองด้วย เช่น สมาธิ ความสามารถในการคำนวณ ความสามารถในการเรียนรู้ การวางแผน การเรียงลำดับความสำคัญ การใช้เหตุผล การตัดสินใจ ความสามารถในการใช้ภาษา การควบคุมอารมณ์ เป็นต้น อาจพบการเปลี่ยนแปลงด้านอารมณ์ พฤติกรรม และบุคลิกภาพในผู้ป่วยสมองเสื่อมได้เช่นกัน ซึ่งอาการทั้งหลายเหล่านี้มักจะส่งผลให้ผู้ป่วยเกิดปัญหาในการดำรงชีวิตประจำวันได้ โดยในขณะที่เกิดภาวะสมองเสื่อมนี้ผู้ป่วยจะยังมีสติและรู้สึกตัวดีอยู่ (good consciousness)<br><br>ระยะแรก ผู้ป่วยมักจะมีปัญหาด้านความจำ หลงลืมง่าย โดยจะสูญเสียความทรงจำระยะสั้นๆ ไปก่อน เช่น เมื่อเช้ารับประทานอะไร วางแว่นตาไว้ที่ไหน เดินทางมาโรงพยาบาลโดยวิธีใด และต่อมาก็จะเริ่มสูญเสียความทรงจำระยะยาวขึ้น เช่น จำวัน เวลาไม่ได้ หรือสับสนจำวันผิด อาจมีอารมณ์และพฤติกรรมเปลี่ยนแปลง ไป เช่น ซึมเศร้า หงุดหงิดง่ายขึ้น ควบคุมอารมณ์ลำบากขึ้น ไม่สามารถทำงานที่ค่อนข้างซับซ้อนได้แต่ยังสามารถประกอบกิจวัตรประจำวันได้<br><br>ระยะกลาง ผู้ป่วยจะเริ่มมีปัญหาในการดูแลสุขอนามัยส่วนตัว เช่น การอาบน้ำ แปรงฟัน การควบคุมการขับถ่าย การแต่งตัว การรับประทานอาหาร จะต้องได้รับการช่วยเหลือจากผู้ดูแลในการทำกิจวัตรประจำวันต่างๆ เป็นบางส่วน<br><br>ระยะสุดท้าย ผู้ป่วยจะสูญเสียความจำระยะยาว เช่น จำเหตุการณ์สมัยตนยังเด็กไม่ได้ จำญาติใกล้ชิดไม่ได้ จำชื่อตนเองไม่ได้ มีปัญหาเรื่องการทรงตัว การยืน การเดิน และบางรายอาจมีพฤติกรรมเดินไปเดินมาไร้จุดหมายหรือหลงออกนอกบ้านแล้วจำทางกลับบ้านไม่ได้ ดังที่เป็นข่าวมีผู้สูงอายุสูญหายอยู่เนือง ๆ นั่นเอง ในระยะนี้ผู้ป่วยจะต้องพึ่งพาผู้ดูแลในทุกๆ ด้านของชีวิต<br><br>อย่างไรก็ตามแต่ละช่วงระยะเวลาอาจใช้เวลาไม่เท่ากันในผู้ป่วยแต่ละราย และอาการในแต่ระยะอาจมีความคาบเกี่ยวกันได้"
+            },
+            {
+                id: 19,
+                text: "ผู้สูงอายุที่เริ่มมีอาการปวดเข่า ควรแนะนำให้ออกกำลังกายอย่างไร",
+                choices: [
+                    { id: 1, text: "ยืดเหยียด" },
+                    { id: 2, text: "เต้นลีลาศ" },
+                    { id: 3, text: "ฝึกเล่นโยคะ" },
+                    { id: 4, text: "เดินเร็วบนลู่วิ่ง" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1.</strong> ยืดเหยียด<br><br><strong>เหตุผล:</strong> การออกกำลังกายด้วยการยืดเหยียด เป็นวิธีการที่ส่งเสริมให้กล้ามเนื้อต้นขา (Quadriceps Femoris) เป็นกล้ามเนื้อที่สำคัญในการทำงานต่างๆ ของขาและของหัวเข่า การบริหารกล้ามเนื้อนี้ที่ไม่เพียงพอหรือไม่ถูกต้อง จะทำให้กล้ามเนื้อต้นขานี้ไม่มีแรง เกิดอาการปวดเข่าได้ง่าย และผู้สูงอายุสามารถทำด้วยตนเองได้"
+            },
+            {
+                id: 20,
+                text: "ผู้สูงอายุ 80 ปี อัตราการเต้นของหัวใจขณะพัก 70 ครั้งต่อนาที ต้องออกกำลังกายจนถึงอัตราการเต้นหัวใจสูงสุดร้อยละ 60 ตามแนวคิดของ Karvonen's principle ควรออกกำลังกายจนถึงอัตราการเต้นของหัวใจเท่าไร",
+                choices: [
+                    { id: 1, text: "84 ครั้งต่อนาที" },
+                    { id: 2, text: "102 ครั้งต่อนาที" },
+                    { id: 3, text: "112 ครั้งต่อนาที" },
+                    { id: 4, text: "140 ครั้งต่อนาที" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3.</strong> 112 ครั้งต่อนาที<br><br><strong>เหตุผล:</strong> การคำนวณอัตราการเต้นของหัวใจตามแนวคิดของ Karvonen's principle คือ เป้าหมายอัตราการเต้นของหัวใจ = อัตราการเต้นของหัวใจขณะพัก + ร้อยละอัตราการเต้นหัวใจสูงสุด x (220 - อายุ - อัตราการเต้นของหัวใจขณะพัก)<br>= 70 + 60% x (220 - 80 - 70)<br>= 70 + 42<br>= 112 ครั้งต่อนาที"
+            }
+        ];
+
+        let currentIndex = 0;
+        let answeredState = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let totalSeconds = 0;
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            
+            totalSeconds = 0;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                totalSeconds++;
+                updateTimerDisplay();
+            }, 1000);
+            
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const sec = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${min}:${sec}`;
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            const userAns = answeredState[index];
+            
+            document.getElementById('current-q').innerText = index + 1;
+            document.getElementById('total-q').innerText = questions.length;
+            document.getElementById('progress-bar').style.width = ((index + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = q.text;
+            
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            q.choices.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full bg-white border border-slate-200 rounded-lg p-4 text-left group relative shadow-sm hover:border-teal-400';
+                
+                const isCorrect = (q.correct === c.id);
+                if (userAns !== null) {
+                    if (isCorrect) btn.classList.add('correct');
+                    else if (c.id === userAns) btn.classList.add('wrong');
+                    else btn.classList.add('opacity-60');
+                    btn.disabled = true;
+                } else {
+                    btn.onclick = () => { answeredState[index] = c.id; renderQuestion(index); };
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ${userAns !== null && isCorrect ? 'correct-mark' : (userAns === c.id && !isCorrect ? 'wrong-mark' : '')}">${c.id}</div>
+                        <span class="text-slate-700 text-sm mt-0.5">${c.text}</span>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+
+            if (userAns !== null && q.explanation) {
+                expBox.classList.remove('hidden');
+                document.getElementById('explanation-content').innerHTML = q.explanation;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            const nextIcon = document.getElementById('next-icon');
+            if (index === questions.length - 1) {
+                nextText.innerText = "ส่งข้อสอบ";
+                nextIcon.style.display = 'none';
+                nextBtn.onclick = finishQuiz;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-teal-500 text-white font-bold hover:bg-teal-600 transition-all flex items-center justify-center gap-2 shadow-md";
+            } else {
+                nextText.innerText = "ถัดไป";
+                nextIcon.style.display = 'block';
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-teal-600 text-white font-bold hover:bg-teal-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-teal-200 font-bold";
+            }
+
+            document.getElementById('jump-select').value = index;
+            document.getElementById('content-area').scrollTop = 0;
+        }
+
+        function nextQuestion() { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(currentIndex); } }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } }
+        function jumpToQuestion(val) { if(val!=="") { currentIndex = parseInt(val); renderQuestion(currentIndex); } }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('question-view').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let score = 0;
+            answeredState.forEach((ans, idx) => { if(ans === questions[idx].correct) score++; });
+            
+            document.getElementById('result-score').innerText = `${score} / ${questions.length}`;
+            document.getElementById('result-time').innerText = document.getElementById('timer-display').innerText;
+            document.getElementById('result-percent').innerText = `${Math.round((score/questions.length)*100)}%`;
+        }
+
+        function viewReview() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function resetQuiz() {
+            answeredState = new Array(questions.length).fill(null);
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // Initialize jump menu
+        const select = document.getElementById('jump-select');
+        questions.forEach((q, i) => {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.innerText = `ข้อ ${q.id}: ${q.text.substring(0, 30)}...`;
+            select.appendChild(opt);
+        });
+
+    </script>
+</body>
+</html>
